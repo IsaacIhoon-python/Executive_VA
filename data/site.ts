@@ -1,3 +1,7 @@
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://executive-va-lemon.vercel.app"
+).replace(/\/$/, "");
+
 export const profile = {
   name: "Ihoon Isaac",
   eyebrow: "Executive Virtual Assistant",
@@ -10,8 +14,9 @@ export const profile = {
   phone: "+234 806 943 6267",
   whatsapp: "https://wa.me/2348069436267",
   calendly: "https://calendly.com/isaacihoon/executive-va-discovery",
-  siteUrl: "",
+  siteUrl,
   ctaCopy: "Book a Strategy Call",
+  contactCopy: "If you're looking for executive support backed by digital operations, AI automation and technical capability, let's talk.",
 };
 
 export const socials = [
@@ -22,7 +27,6 @@ export const socials = [
   { label: "YouTube", href: "https://youtube.com/@ihoonisaac", group: "Media" },
   { label: "Instagram", href: "https://www.instagram.com/isaac_ihoon", group: "Media" },
   { label: "Upwork", href: "https://www.upwork.com/freelancers/~01c38988a8b4cf9de1?mp_source=share", group: "Professional" },
-  { label: "Reddit", href: "#", group: "Coming Soon" },
 ];
 
 export const services = [

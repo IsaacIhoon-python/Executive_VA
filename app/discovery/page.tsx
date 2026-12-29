@@ -11,8 +11,14 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { profile } from "../../data/site";
+
 export default function DiscoveryPage() {
   const [submitted, setSubmitted] = useState(false);
+
+  const returnUrl = profile.siteUrl
+    ? `${profile.siteUrl.replace(/\/$/, "")}/discovery?submitted=true`
+    : "null";
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -131,7 +137,7 @@ export default function DiscoveryPage() {
   After a successful Zoho submission, return the visitor
   to the discovery page.
 */}
-            <input type="hidden" name="returnURL" value="null" />
+            <input type="hidden" name="returnURL" value={returnUrl} />
 
             {/* Zoho honeypot */}
             <input
@@ -309,10 +315,6 @@ export default function DiscoveryPage() {
                   <option value="Systems Integrator">Systems Integrator</option>
 
                   <option value="Wireless Industry">Wireless Industry</option>
-
-                  <option value="ERP">ERP</option>
-
-                  <option value="Management ISV">Management ISV</option>
                 </select>
               </div>
 
@@ -374,15 +376,15 @@ Additional Details:`}
           <div className="discovery-alt-actions">
             <a
               className="button primary"
-              href="https://calendly.com/isaacihoon/new-meeting"
+              href={profile.calendly}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Book a Consultation
               <ArrowUpRight size={17} />
             </a>
 
-            <a className="button ghost" href="mailto:Isaacihoon@gmail.com">
+            <a className="button ghost" href={`mailto:${profile.email}`}>
               <Mail size={17} />
               Send an Email
             </a>

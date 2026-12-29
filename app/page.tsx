@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -49,6 +50,20 @@ export default function Home() {
     [filter],
   );
 
+  useEffect(() => {
+    if (!selected) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selected]);
+
   const nav = ["About", "Services", "Work", "Systems", "Experience", "Contact"];
 
   return (
@@ -71,15 +86,16 @@ export default function Home() {
               {item}
             </a>
           ))}
-          <a
+          <Link
             className="nav-cta"
             href="/discovery"
             onClick={() => setMenuOpen(false)}
           >
             Start a Project <ArrowUpRight size={15} />
-          </a>
+          </Link>
         </nav>
         <button
+          type="button"
           className="menu-button"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
@@ -110,9 +126,9 @@ export default function Home() {
           </p>
 
           <div className="hero-actions">
-            <a className="button primary" href="/discovery">
+            <Link className="button primary" href="/discovery">
               Start a Project <ArrowUpRight size={17} />
-            </a>
+            </Link>
 
             <a className="button ghost" href="#work">
               Explore My Work <ChevronRight size={17} />
@@ -310,9 +326,15 @@ export default function Home() {
                 support, operations, automation and technology.
               </p>
             </div>
-            <div className="filter-row">
+            <div
+              className="filter-row"
+              role="group"
+              aria-label="Filter projects by category"
+            >
               {filters.map((f) => (
                 <button
+                  type="button"
+                  aria-pressed={filter === f}
                   className={filter === f ? "active" : ""}
                   key={f}
                   onClick={() => setFilter(f)}
@@ -323,38 +345,59 @@ export default function Home() {
             </div>
           </div>
           <div className="project-grid">
-            {visibleProjects.map((p, idx) => (
-              <button
-                className="project-card"
-                key={p.slug}
-                onClick={() => setSelected(p)}
-              >
-                <div className="project-media">
-                  {p.images[0] && (
-                    <Image
-                      src={p.images[0]}
-                      alt={p.title}
-                      fill
-                      quality={78}
-                      loading="lazy"
-                      sizes="(max-width: 700px) 90vw, 42vw"
-                    />
-                  )}
-                  <span className="project-index">0{idx + 1}</span>
-                  <span className="project-open">
-                    <ArrowUpRight />
-                  </span>
-                </div>
-                <div className="project-content">
-                  <span className="tag">{p.label}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.description}</p>
-                  <span className="read-more">
-                    View case study <ArrowUpRight size={14} />
-                  </span>
-                </div>
-              </button>
-            ))}
+            {visibleProjects.length > 0 ? (
+              visibleProjects.map((p, idx) => (
+                <button
+                  type="button"
+                  className="project-card"
+                  key={p.slug}
+                  onClick={() => setSelected(p)}
+                >
+                  <div className="project-media">
+                    {p.images[0] && (
+                      <Image
+                        src={p.images[0]}
+                        alt={p.title}
+                        fill
+                        quality={78}
+                        loading="lazy"
+                        sizes="(max-width: 700px) 90vw, 42vw"
+                      />
+                    )}
+                    <span className="project-index">0{idx + 1}</span>
+                    <span className="project-open">
+                      <ArrowUpRight />
+                    </span>
+                  </div>
+                  <div className="project-content">
+                    <span className="tag">{p.label}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                    <span className="read-more">
+                      View case study <ArrowUpRight size={14} />
+                    </span>
+                  </div>
+                </button>
+              ))
+            ) : (
+              <div className="project-empty">
+                <span className="tag">Software &amp; Web Engineering</span>
+                <h3>Technical projects are hosted separately.</h3>
+                <p>
+                  This portfolio focuses on Executive Support, Operations, and
+                  AI Automation. Browse full-stack web applications, C# OOP
+                  projects, and Python utilities on GitHub.
+                </p>
+                <a
+                  className="button primary"
+                  href="https://github.com/IsaacIhoon-python"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Tech Repositories <ArrowUpRight size={16} />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -458,7 +501,7 @@ export default function Home() {
               Ongoing support for calendars, inboxes, meetings, research, travel
               and executive follow-through.
             </p>
-            <a href={profile.calendly} target="_blank" rel="noreferrer">
+            <a href={profile.calendly} target="_blank" rel="noopener noreferrer">
               Discuss an engagement <ArrowUpRight size={15} />
             </a>
           </article>
@@ -469,7 +512,7 @@ export default function Home() {
               Organize information, improve workflows, build SOPs and create
               clearer operational systems.
             </p>
-            <a href={profile.calendly} target="_blank" rel="noreferrer">
+            <a href={profile.calendly} target="_blank" rel="noopener noreferrer">
               Discuss an engagement <ArrowUpRight size={15} />
             </a>
           </article>
@@ -480,7 +523,7 @@ export default function Home() {
               Connect CRM, communication and AI tools to reduce repetitive work
               and improve operational handoffs.
             </p>
-            <a href={profile.calendly} target="_blank" rel="noreferrer">
+            <a href={profile.calendly} target="_blank" rel="noopener noreferrer">
               Discuss an engagement <ArrowUpRight size={15} />
             </a>
           </article>
@@ -491,7 +534,7 @@ export default function Home() {
               Combine executive assistance, digital operations and technical
               capability under one support partner.
             </p>
-            <a href={profile.calendly} target="_blank" rel="noreferrer">
+            <a href={profile.calendly} target="_blank" rel="noopener noreferrer">
               Discuss an engagement <ArrowUpRight size={15} />
             </a>
           </article>
@@ -515,10 +558,7 @@ export default function Home() {
               <br />
               <em>It needs better systems.</em>
             </h2>
-            <p>
-              {profile.ctaCopy ??
-                "If you're looking for executive support backed by digital operations, AI automation and technical capability, let's talk."}
-            </p>
+            <p>{profile.contactCopy}</p>
           </div>
           <div className="contact-card">
             <div className="contact-row">
@@ -543,7 +583,11 @@ export default function Home() {
               <span className="contact-icon">WA</span>
               <div>
                 <small>WHATSAPP</small>
-                <a href={profile.whatsapp} target="_blank" rel="noreferrer">
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <strong>Start a conversation</strong>
                 </a>
               </div>
@@ -560,7 +604,7 @@ export default function Home() {
                 className="button primary wide"
                 href={profile.calendly}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Book a Consultation <ArrowUpRight size={17} />
               </a>
@@ -568,7 +612,7 @@ export default function Home() {
                 className="button ghost wide"
                 href={profile.whatsapp}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Chat on WhatsApp <ArrowUpRight size={17} />
               </a>
@@ -609,18 +653,17 @@ export default function Home() {
             ))}
           </div>
           <div className="footer-socials">
-            {socials.map((s) =>
-              s.href !== "#" ? (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
-                  {s.label}
-                  <ExternalLink size={13} />
-                </a>
-              ) : (
-                <span key={s.label} className="coming">
-                  {s.label} · Coming Soon
-                </span>
-              ),
-            )}
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {s.label}
+                <ExternalLink size={13} />
+              </a>
+            ))}
           </div>
         </div>
         <div className="shell footer-bottom">
@@ -641,6 +684,7 @@ export default function Home() {
         >
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <button
+              type="button"
               className="modal-close"
               onClick={() => setSelected(null)}
               aria-label="Close case study"

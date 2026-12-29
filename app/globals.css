@@ -967,3 +967,39 @@ nextjs-portal { display: none !important; }
     transition: none;
   }
 }
+
+.project-empty {
+  grid-column: 1 / -1;
+  border: 1px solid #1e3029;
+  background: #0a1513;
+  border-radius: 18px;
+  padding: 48px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.project-empty h3 {
+  font-family: var(--font-display, Manrope, sans-serif);
+  font-size: 22px;
+  color: #e6eeeb;
+  margin: 0;
+}
+
+.project-empty p {
+  color: #879791;
+  max-width: 520px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green, #20d38a);
+  outline-offset: 2px;
+}
