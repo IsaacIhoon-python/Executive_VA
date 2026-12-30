@@ -15,11 +15,13 @@ export const profile = {
   whatsapp: "https://wa.me/2348069436267",
   calendly: "https://calendly.com/isaacihoon/executive-va-discovery",
   siteUrl,
+  techPortfolioUrl: "https://isaacihoon-python.github.io/Tech_Portfolio/",
   ctaCopy: "Book a Strategy Call",
   contactCopy: "If you're looking for executive support backed by digital operations, AI automation and technical capability, let's talk.",
 };
 
 export const socials = [
+  { label: "Tech Portfolio", href: "https://isaacihoon-python.github.io/Tech_Portfolio/", group: "Technical" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ihoon-a-isaac", group: "Professional" },
   { label: "Danovate Profile", href: "https://danovatesolutions.org/isaac-aondohemba-ihoon/", group: "Professional" },
   { label: "GitHub", href: "https://github.com/IsaacIhoon-python", group: "Technical" },

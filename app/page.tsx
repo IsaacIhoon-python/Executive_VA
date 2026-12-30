@@ -86,6 +86,15 @@ export default function Home() {
               {item}
             </a>
           ))}
+          <a
+            className="nav-switch"
+            href={profile.techPortfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
+            Tech Portfolio <ArrowUpRight size={14} />
+          </a>
           <Link
             className="nav-cta"
             href="/discovery"
@@ -382,20 +391,31 @@ export default function Home() {
             ) : (
               <div className="project-empty">
                 <span className="tag">Software &amp; Web Engineering</span>
-                <h3>Technical projects are hosted separately.</h3>
+                <h3>Technical projects live on my Tech Portfolio.</h3>
                 <p>
                   This portfolio focuses on Executive Support, Operations, and
-                  AI Automation. Browse full-stack web applications, C# OOP
-                  projects, and Python utilities on GitHub.
+                  AI Automation. Visit my dedicated Tech &amp; Web Development
+                  portfolio to explore web applications, C# OOP projects, and
+                  Python tools.
                 </p>
-                <a
-                  className="button primary"
-                  href="https://github.com/IsaacIhoon-python"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Tech Repositories <ArrowUpRight size={16} />
-                </a>
+                <div className="project-empty-actions">
+                  <a
+                    className="button primary"
+                    href={profile.techPortfolioUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Tech Portfolio <ArrowUpRight size={16} />
+                  </a>
+                  <a
+                    className="button ghost"
+                    href="https://github.com/IsaacIhoon-python"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub Profile <ArrowUpRight size={16} />
+                  </a>
+                </div>
               </div>
             )}
           </div>

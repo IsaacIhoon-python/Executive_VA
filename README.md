@@ -4,7 +4,7 @@ Executive Virtual Assistant, Digital Operations, and AI Automation portfolio bui
 
 **Live Site:** https://executive-va-lemon.vercel.app
 
-> **Looking for Web & Software Engineering work?** Explore the technical repositories on [GitHub](https://github.com/IsaacIhoon-python).
+> **Looking for Web & Software Engineering work?** Visit the live [Tech & Web Development Portfolio](https://isaacihoon-python.github.io/Tech_Portfolio/) (`Tech_Portfolio` repo) or browse [GitHub](https://github.com/IsaacIhoon-python).
 
 ## Features
 
