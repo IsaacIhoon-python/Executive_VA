@@ -1,5 +1,5 @@
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://executive-va-lemon.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://isaac-executive-portfolio.vercel.app"
 ).replace(/\/$/, "");
 
 export const profile = {

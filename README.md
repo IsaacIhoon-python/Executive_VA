@@ -2,7 +2,7 @@
 
 Executive Virtual Assistant, Digital Operations, and AI Automation portfolio built with **Next.js 16**, **React 19**, **TypeScript**, and custom responsive CSS.
 
-**Live Site:** https://executive-va-lemon.vercel.app
+**Live Site:** https://isaac-executive-portfolio.vercel.app
 
 > **Looking for Web & Software Engineering work?** Visit the live [Tech & Web Development Portfolio](https://isaacihoon-python.github.io/Tech_Portfolio/) (`Tech_Portfolio` repo) or browse [GitHub](https://github.com/IsaacIhoon-python).
 
